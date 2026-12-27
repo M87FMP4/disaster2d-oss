@@ -18,8 +18,25 @@ function net_avchars()
 
 global.init = false;
 global.islms = false;
-// LMS track placeholder: replace with a real LMS song asset (e.g. mus_empty_lms) when it is added
-#macro LMS_MUSIC mus_lobby_epic
+// Unique LMS theme per survivor. Looked up by name so the game still builds before the tracks exist;
+// a missing track falls back to mus_lobby_epic.
+function lms_track_for(_char)
+{
+    var _name;
+    switch (_char)
+    {
+        case CHARACTER_TAILS:  _name = "mus_tails_lms";  break;
+        case CHARACTER_KNUX:   _name = "mus_knux_lms";   break;
+        case CHARACTER_EGGMAN: _name = "mus_egg_lms";    break;
+        case CHARACTER_AMY:    _name = "mus_amy_lms";    break;
+        case CHARACTER_CREAM:  _name = "mus_cream_lms";  break;
+        case CHARACTER_SALLY:  _name = "mus_sally_lms";  break;
+        default:               _name = "mus_empty_lms";  break;
+    }
+
+    var _snd = asset_get_index(_name);
+    return (_snd == -1) ? mus_lobby_epic : _snd;
+}
 global.player = obj_exe;
 global.playerControls = true;
 global.cameraMode = 0;
