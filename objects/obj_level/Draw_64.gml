@@ -61,10 +61,17 @@ if(global.showHud && titleCard > 4)
 	}
 	
 	// Icons
-	var pos = 480/2 - (ds_map_size(obj_netclient.players) * 28) / 2;
+	// count only survivors: EXE players are not drawn in this row
+	var survCount = array_contains(obj_netclient.exeIds, obj_netclient.nid) ? 0 : 1;
+	for(var kk = ds_map_find_first(obj_netclient.players); !is_undefined(kk); kk = ds_map_find_next(obj_netclient.players, kk))
+	{
+		if(!array_contains(obj_netclient.exeIds, kk))
+			survCount++;
+	}
+	var pos = 480/2 - (survCount * 28) / 2;
 	
 	//self icon
-	if(obj_netclient.exeId != obj_netclient.nid)
+	if(!array_contains(obj_netclient.exeIds, obj_netclient.nid))
 	{		
 		var sprIndex = (global.character-CHARACTER_TAILS) * 7;
 		
@@ -109,7 +116,7 @@ if(global.showHud && titleCard > 4)
 		if(!ds_map_exists(obj_netclient.players, k))
 			continue;
 		
-		if(k == obj_netclient.exeId)
+		if(array_contains(obj_netclient.exeIds, k))
 			continue;
 		
 		var player = obj_netclient.players[? k];

@@ -492,6 +492,7 @@
     {"name":"mus_exewin","order":50,"path":"sounds/mus_exewin/mus_exewin.yy",},
     {"name":"mus_fartzone_chase","order":41,"path":"sounds/mus_fartzone_chase/mus_fartzone_chase.yy",},
     {"name":"mus_fartzone","order":40,"path":"sounds/mus_fartzone/mus_fartzone.yy",},
+    {"name":"mus_giveup","order":20,"path":"sounds/mus_giveup/mus_giveup.yy",},
     {"name":"mus_hauntdream_chase","order":46,"path":"sounds/mus_hauntdream_chase/mus_hauntdream_chase.yy",},
     {"name":"mus_hauntdream","order":44,"path":"sounds/mus_hauntdream/mus_hauntdream.yy",},
     {"name":"mus_hideandseek2_chase","order":11,"path":"sounds/mus_hideandseek2_chase/mus_hideandseek2_chase.yy",},

@@ -22,6 +22,6 @@ if(hp > 0)
 	if(isSlow)
 		draw_sprite(spr_frozen, 0, ceil(x-obj_camera.x), ceil(y-obj_camera.y) - offset);
 	
-	if(obj_netclient.exeId != obj_netclient.nid && revivalTimes < 2)
+	if(!array_contains(obj_netclient.exeIds, obj_netclient.nid) && revivalTimes < 2)
 		scr_number_spr(ceil(x-obj_camera.x) - 2, ceil(y-obj_camera.y) - offset - 12, string(global.player.rings), _colour);
 }

@@ -8,7 +8,7 @@ with(obj_netclient)
 	global.playerControls = true;
 	ds_map_destroy(players);
 	players = ds_map_create();
-	exeId = -1;
+	exeIds = [];
 	
 	avCharacters = net_avchars();
 	

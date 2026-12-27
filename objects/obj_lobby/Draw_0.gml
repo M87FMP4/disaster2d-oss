@@ -107,14 +107,14 @@ else if(state == 2 || state == 3)
 			
 		sprInd = selected - 1;
 		
-		if(obj_netclient.exeId == obj_netclient.nid)
+		if(array_contains(obj_netclient.exeIds, obj_netclient.nid))
 			sprInd += CHARACTER_SALLY;
 	}
 	
-	if(obj_netclient.exeId == obj_netclient.nid || obj_netclient.avCharacters[sprInd+1])
+	if(array_contains(obj_netclient.exeIds, obj_netclient.nid) || obj_netclient.dupChars || obj_netclient.avCharacters[sprInd+1])
 		draw_sprite(chars[sprInd], charIndex, 132, 230);
 	
-	draw_sprite(spr_char_bars, obj_netclient.exeId == obj_netclient.nid, 0, 0);
+	draw_sprite(spr_char_bars, array_contains(obj_netclient.exeIds, obj_netclient.nid), 0, 0);
 	draw_sprite(spr_char_info, sprInd, 1, 232-5);
 	
 	if(countScale > 1)

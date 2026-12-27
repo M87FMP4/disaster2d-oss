@@ -14,7 +14,7 @@ function scr_exe_checkwin()
 	
 	with(obj_player_puppet)
 	{
-		if(master_id != obj_netclient.exeId)
+		if(!array_contains(obj_netclient.exeIds, master_id))
 			continue;
 			
 		if(character == CHARACTER_EXE)

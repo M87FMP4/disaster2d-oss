@@ -18,7 +18,7 @@ if(obj_lobby.state == 2 && obj_netclient.nid == master_id && !isSelected)
 		offset = 3;
 		selected--;
 		
-		if(obj_netclient.exeId == master_id)
+		if(array_contains(obj_netclient.exeIds, master_id))
 		{
 			if(selected < 1)
 				selected = LATEST_EXE+1;
@@ -36,7 +36,7 @@ if(obj_lobby.state == 2 && obj_netclient.nid == master_id && !isSelected)
 		offset = 3;
 		selected++;
 		
-		if(obj_netclient.exeId == master_id)
+		if(array_contains(obj_netclient.exeIds, master_id))
 		{
 			if(selected > LATEST_EXE+1)
 				selected = 1;
@@ -53,12 +53,12 @@ if(obj_lobby.state == 2 && obj_netclient.nid == master_id && !isSelected)
 	if(keyboard_check_pressed(global.KeyA))
 	{
 		var packet;
-		if(obj_netclient.exeId == master_id)
+		if(array_contains(obj_netclient.exeIds, master_id))
 			packet = cpacket_tcp(PacketType.CLIENT_REQUEST_EXECHARACTER);
 		else
 			packet = cpacket_tcp(PacketType.CLIENT_REQUEST_CHARACTER);
 				
-		if(obj_netclient.exeId == master_id || obj_netclient.avCharacters[selected])
+		if(array_contains(obj_netclient.exeIds, master_id) || obj_netclient.dupChars || obj_netclient.avCharacters[selected])
 		{
 			buffer_write(packet, buffer_u8, selected);
 			send_server_tcp(packet);
@@ -66,9 +66,9 @@ if(obj_lobby.state == 2 && obj_netclient.nid == master_id && !isSelected)
 		else audio_play_sound(snd_nono, 0, false);
 	}
 	
-	if(obj_netclient.exeId == master_id)
+	if(array_contains(obj_netclient.exeIds, master_id))
 	{		
-		switch(selected)
+		switch(selected - 1)
 		{
 			case EXE_ORIGINAL:
 				sprite_index = spr_lobby_exeicon;
@@ -96,7 +96,7 @@ if(obj_lobby.state == 2 && obj_netclient.nid == master_id && !isSelected)
 	}
 }
 
-if(sprite_index != spr_lobby_exeicon5 && obj_netclient.exeId == master_id)
+if(sprite_index != spr_lobby_exeicon5 && array_contains(obj_netclient.exeIds, master_id))
 	image_speed = 1;
 
 y = aY - offset;
@@ -112,7 +112,7 @@ if(obj_lobby.state == 2 && !isSelected)
 		
 		for (var k = ds_map_find_first(obj_netclient.players); !is_undefined(k); k = ds_map_find_next(obj_netclient.players, k))
 		{
-			if(obj_netclient.players[? k].character == selected && obj_netclient.exeId != master_id)
+			if(obj_netclient.players[? k].character == selected && !obj_netclient.dupChars && !array_contains(obj_netclient.exeIds, master_id))
 			{
 				draw_sprite(spr_lobby_icon_used, 0, x-12, y-12);
 				break;

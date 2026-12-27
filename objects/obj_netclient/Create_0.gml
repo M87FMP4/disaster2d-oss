@@ -19,7 +19,8 @@ sendTimeout = 60;
 isInit = false;
 
 // Lobby
-exeId = 0;
+exeIds = [];
+dupChars = false;
 chance = 0;
 
 // Game

@@ -37,8 +37,8 @@ function net_state_charselect(rbuff, nps, isPasstrough)
 			var ch = 0;
 			if(global.character == CHARACTER_EXE)
 				ch = global.exeCharacter;
-			else
-				ch = obj_netclient.players[? obj_netclient.exeId].exeCharacter;
+			else if(array_length(obj_netclient.exeIds) > 0 && ds_map_exists(obj_netclient.players, obj_netclient.exeIds[0]))
+				ch = obj_netclient.players[? obj_netclient.exeIds[0]].exeCharacter;
 			
 			switch(ch)
 			{
@@ -110,7 +110,12 @@ function net_state_charselect(rbuff, nps, isPasstrough)
 				break;
 				
 			var char = buffer_read_s(rbuff, buffer_u8);
-			var result = buffer_read_s(rbuff, buffer_bool);
+			var result = buffer_read_s(rbuff, buffer_u8);
+			if(!result)
+			{
+				audio_play_sound(snd_nono, 0, false);
+				break;
+			}
 			
 			global.character = CHARACTER_EXE;
 			global.exeCharacter = char;
@@ -168,7 +173,7 @@ function net_state_charselect(rbuff, nps, isPasstrough)
 			if(!ds_map_exists(players, pid))
 				break;
 			
-			if(obj_netclient.exeId == pid)
+			if(array_contains(obj_netclient.exeIds, pid))
 			{
 				players[? pid].character = CHARACTER_EXE;
 				players[? pid].exeCharacter = char;
@@ -187,7 +192,7 @@ function net_state_charselect(rbuff, nps, isPasstrough)
 				isSelected = true;
 				offset = 3;
 				
-				if(obj_netclient.exeId == pid)
+				if(array_contains(obj_netclient.exeIds, pid))
 				{
 					switch(char)
 					{									

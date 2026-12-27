@@ -185,7 +185,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Sonicexe The Disaster 2D Remake",
   "resources":[
@@ -593,6 +593,7 @@
     {"id":{"name":"mus_exewin","path":"sounds/mus_exewin/mus_exewin.yy",},},
     {"id":{"name":"mus_fartzone_chase","path":"sounds/mus_fartzone_chase/mus_fartzone_chase.yy",},},
     {"id":{"name":"mus_fartzone","path":"sounds/mus_fartzone/mus_fartzone.yy",},},
+    {"id":{"name":"mus_giveup","path":"sounds/mus_giveup/mus_giveup.yy",},},
     {"id":{"name":"mus_hauntdream_chase","path":"sounds/mus_hauntdream_chase/mus_hauntdream_chase.yy",},},
     {"id":{"name":"mus_hauntdream","path":"sounds/mus_hauntdream/mus_hauntdream.yy",},},
     {"id":{"name":"mus_hideandseek2_chase","path":"sounds/mus_hideandseek2_chase/mus_hideandseek2_chase.yy",},},

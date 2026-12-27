@@ -47,7 +47,7 @@ function net_poll()
 				udp_timeout = 60 * 5;
 				sendTimeout = 60;
 				isInit = false;
-				exeId = 0;
+				exeIds = [];
 				chance = 0;
 				lvlId = -1;
 				avCharacters = net_avchars();

@@ -2167,7 +2167,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 					
 				if(global.character == CHARACTER_EGGMAN)
 				{
-					if(global.player.revivalTimes <= 2 && _pid == obj_netclient.exeId)
+					if(global.player.revivalTimes <= 2 && array_contains(obj_netclient.exeIds, _pid))
 						obj_achivements.rEggTrack++;
 					else
 						obj_achivements.rExeEggTrack++;
@@ -2561,7 +2561,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 				global.playerControls = true;
 				ds_map_destroy(players);
 				players = ds_map_create();
-				exeId = -1;
+				exeIds = [];
 				
 				avCharacters = net_avchars();
 				
@@ -2583,7 +2583,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 			
 			with(obj_player_puppet)
 			{
-				if(master_id != obj_netclient.exeId)
+				if(!array_contains(obj_netclient.exeIds, master_id))
 					continue;
 					
 				global.cameraMode = 2;
@@ -2712,7 +2712,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 				global.playerControls = true;
 				ds_map_destroy(players);
 				players = ds_map_create();
-				exeId = -1;
+				exeIds = [];
 				
 				avCharacters = net_avchars();
 				
@@ -2734,7 +2734,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 			
 			with(obj_player_puppet)
 			{
-				if(master_id != obj_netclient.exeId)
+				if(!array_contains(obj_netclient.exeIds, master_id))
 					continue;
 					
 				global.cameraMode = 2;
@@ -3261,7 +3261,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 				global.playerControls = true;
 				ds_map_destroy(players);
 				players = ds_map_create();
-				exeId = -1;
+				exeIds = [];
 				
 				avCharacters = net_avchars();
 				
@@ -3279,7 +3279,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 			
 			with(obj_player_puppet)
 			{
-				if(master_id != obj_netclient.exeId)
+				if(!array_contains(obj_netclient.exeIds, master_id))
 					continue;
 					
 				global.cameraMode = 2;

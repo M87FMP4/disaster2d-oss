@@ -55,7 +55,7 @@ switch(global.cameraMode)
 					{
 						if(master_id == k)
 						{
-							if(obj_netclient.exeId == k)
+							if(array_contains(obj_netclient.exeIds, k))
 								break;
 								
 							if(isDemonized || state == DEAD)
