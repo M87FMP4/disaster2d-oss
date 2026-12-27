@@ -2246,6 +2246,47 @@ function net_state_game(rbuff, nps, isPasstrough)
 			break;
 		}
 		
+		case PacketType.SERVER_GAME_START_LMS:
+		{
+			var _lmsAchiv = buffer_read_s(rbuff, buffer_u8);
+			if(!_lmsAchiv || global.islms)
+				break;
+
+			if(instance_exists(obj_bigring))
+				break;
+
+			global.islms = true;
+			if(global.music != -1)
+				audio_sound_gain(global.music, 0, 2000);
+			if(audio_is_playing(global.levels[lvlId].chaseMusic))
+				audio_sound_gain(global.levels[lvlId].chaseMusic, 0, 2000);
+
+			if(room == room_dotdotdot)
+			{
+				audio_sound_gain(mus_dotdotdot, 0, 2000);
+				audio_sound_gain(mus_dotdotdot2, 0, 2000);
+				if(audio_is_playing(mus_dotdotdot_chase))
+					audio_sound_gain(mus_dotdotdot_chase, 0, 2000);
+			}
+
+			if(room == room_act9)
+			{
+				audio_sound_gain(mus_act9, 0, 2000);
+				audio_sound_gain(mus_act9_chase, 0, 2000);
+			}
+			break;
+		}
+
+		case PacketType.SERVER_GAME_STATUS_MUSLMS:
+		{
+			var _lmsChar = buffer_read_s(rbuff, buffer_u8);
+			// One LMS track for now; _lmsChar (1..6 = survivor id) can select per-character tracks later
+			scr_play_music(LMS_MUSIC);
+			if(instance_exists(obj_level))
+				obj_level.lsmus_isplaying = true;
+			break;
+		}
+
 		case PacketType.SERVER_GAME_DEATHTIMER_TICK:
 		{
 			var _exeNear = buffer_read_s(rbuff, buffer_u8);
@@ -2415,15 +2456,15 @@ function net_state_game(rbuff, nps, isPasstrough)
 					audio_stop_sound(mus_dotdotdot);
 					audio_stop_sound(mus_dotdotdot2);
 					
-					scr_play_music(mus_dotdotdot_chase);
+					if(!global.islms) scr_play_music(mus_dotdotdot_chase);
 				}
 				else if(room == room_act9)
 				{
 					audio_sound_gain(mus_act9, 0, 1000);
-					audio_sound_gain(mus_act9_chase, 1, 1000);
+					if(!global.islms) audio_sound_gain(mus_act9_chase, 1, 1000);
 				}
 				else
-					scr_play_music(global.levels[lvlId].chaseMusic);
+					if(!global.islms) scr_play_music(global.levels[lvlId].chaseMusic);
 				
 				var ind = buffer_read_s(rbuff, buffer_u8); 
 				var inst = instance_find(obj_ringspawn, ind % (instance_number(obj_ringspawn)));

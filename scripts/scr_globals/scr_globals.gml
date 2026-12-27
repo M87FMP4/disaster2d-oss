@@ -17,6 +17,9 @@ function net_avchars()
 }
 
 global.init = false;
+global.islms = false;
+// LMS track placeholder: replace with a real LMS song asset (e.g. mus_empty_lms) when it is added
+#macro LMS_MUSIC mus_lobby_epic
 global.player = obj_exe;
 global.playerControls = true;
 global.cameraMode = 0;

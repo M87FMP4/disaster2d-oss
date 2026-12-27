@@ -53,3 +53,6 @@ drawPing = function(char, exeCharacter, ping, revival, name, index)
 	scr_text_spr(127+59, 44+11 + index * 30, name, c_white);
 	scr_text_spr(127+183, 44+11 + index * 30, $"{ping}", clr);
 }
+
+lsmus_isplaying = false;
+lmsFade = 0;

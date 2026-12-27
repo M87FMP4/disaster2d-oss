@@ -250,3 +250,19 @@ if(keyboard_check(global.KeyPList))
 		index++;
 	}
 }
+
+
+#region LMS banner (based on obj_player_warning)
+if(global.islms)
+{
+	lmsFade = min(lmsFade + 0.02, 1);
+	var _lmsText = "LAST MOBIANS STANDING";
+	var _lmsLen = string_length(_lmsText);
+	var _lmsW = _lmsLen * 8;
+	for(var _i = 1; _i < _lmsLen + 1; _i++)
+	{
+		var _lch = string_char_at(_lmsText, _i);
+		scr_text_spr(480/2 - _lmsW/2 + _i * 8 + random_range(-1, 1), 60 + sin(current_time / 200 + _i * 10) * 2, _lch, c_red, lmsFade);
+	}
+}
+#endregion

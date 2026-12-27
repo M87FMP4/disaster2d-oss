@@ -28,7 +28,7 @@ if(position_meeting(x, y, obj_dotdotdot_trigger3))
 {
 	if(!fadeB && layer_background_get_sprite(BG) != background_dotdotdot3)
 	{
-		audio_sound_gain(mus_dotdotdot2, 1, 2000);
+		if(!global.islms) audio_sound_gain(mus_dotdotdot2, 1, 2000);
 		audio_sound_gain(mus_dotdotdot, 0, 2000);
 		
 		fadeB = true;
@@ -54,7 +54,7 @@ if(position_meeting(x, y, obj_dotdotdot_trigger))
 	if(!fadeB && layer_background_get_sprite(BG) != background_dotdotdot)
 	{
 		audio_sound_gain(mus_dotdotdot2, 0, 2000);
-		audio_sound_gain(mus_dotdotdot, 1, 2000);
+		if(!global.islms) audio_sound_gain(mus_dotdotdot, 1, 2000);
 		
 		fadeB = true;
 		state = true;
