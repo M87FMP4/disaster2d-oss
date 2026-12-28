@@ -253,7 +253,8 @@ if(keyboard_check(global.KeyPList))
 
 
 #region
-if(global.islms)
+// Hidden while the survivors list (Tab) is open, so it never draws over it
+if(global.islms && !showSurvivors)
 {
 	lmsFade = min(lmsFade + 0.02, 1);
 	var _lmsText = "last mobians stasnding";
