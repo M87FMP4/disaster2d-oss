@@ -1,1 +1,1 @@
-version = $"v mod&{BUILD_VER}";
+version = $"prototype v@{BUILD_VER}~";

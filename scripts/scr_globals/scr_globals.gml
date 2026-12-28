@@ -1,4 +1,4 @@
-#macro BUILD_VER 1101
+#macro BUILD_VER 100
 #macro LATEST_SURV (CHARACTER_SALLY)
 #macro LATEST_EXE (EXE_EXELLER)
 
@@ -21,19 +21,29 @@ global.islms = false;
 
 // LMS mix levels (0..1)
 #macro LMS_THEME_GAIN 0.6
-#macro LMS_STING_GAIN 0.7
+#macro LMS_STING_GAIN 0.5
 
-// LMS theme per survivor. The index (1..6) is what the client sends to the server; 0 = not a survivor.
 function lms_index_of(_char)
 {
 	switch (_char)
 	{
-		case CHARACTER_TAILS:  return 1;
-		case CHARACTER_KNUX:   return 2;
-		case CHARACTER_EGGMAN: return 3;
-		case CHARACTER_AMY:    return 4;
-		case CHARACTER_CREAM:  return 5;
-		case CHARACTER_SALLY:  return 6;
+		case CHARACTER_TAILS:
+			return 1;
+			
+		case CHARACTER_KNUX:
+			return 2;
+			
+		case CHARACTER_EGGMAN:
+			return 3;
+			
+		case CHARACTER_AMY:
+			return 4;
+			
+		case CHARACTER_CREAM:
+			return 5;
+			
+		case CHARACTER_SALLY:
+			return 6;
 	}
 	return 0;
 }
@@ -42,30 +52,52 @@ function lms_track_for_index(_i)
 {
 	switch (_i)
 	{
-		case 1: return mus_tails_lms;
-		case 2: return mus_knux_lms;
-		case 3: return mus_eggman_lms;
-		case 4: return mus_amy_lms;
-		case 5: return mus_cream_lms;
-		case 6: return mus_sally_lms;
+		case 1:
+			return mus_tails_lms;
+			
+		case 2:
+			return mus_knux_lms;
+			
+		case 3:
+			return mus_eggman_lms;
+			
+		case 4:
+			return mus_amy_lms;
+			
+		case 5:
+			return mus_cream_lms;
+			
+		case 6:
+			return mus_sally_lms;
 	}
 	return mus_placeholder_lms;
 }
 
-// Position (seconds) the theme starts from, per index
 function lms_start_pos_for_index(_i)
 {
 	switch (_i)
 	{
-		case 1: return 208;
-		case 2: return 250;
-		case 3: return 196;
-		case 4: return 223;
-		case 5: return 201;
-		case 6: return 205;
+		case 1:
+			return 208;
+			
+		case 2:
+			return 250;
+			
+		case 3:
+			return 196;
+			
+		case 4:
+			return 223;
+			
+		case 5:
+			return 201;
+			
+		case 6:
+			return 205;
 	}
 	return 179;
 }
+
 global.player = obj_exe;
 global.playerControls = true;
 global.cameraMode = 0;

@@ -11,7 +11,7 @@
   "option_windows_description_info":"Disaster2DRemake",
   "option_windows_disable_sandbox":true,
   "option_windows_display_cursor":true,
-  "option_windows_display_name":"Disaster2DRemake (Modified)",
+  "option_windows_display_name":"Disaster2DRemake (Prototype Mod)",
   "option_windows_enable_steam":false,
   "option_windows_executable_name":"Sonicexe The Disaster 2D Remake.exe",
   "option_windows_icon":"${options_dir}/windows/icons/icon.ico",
