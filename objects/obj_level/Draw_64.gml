@@ -252,11 +252,11 @@ if(keyboard_check(global.KeyPList))
 }
 
 
-#region LMS banner (based on obj_player_warning)
+#region
 if(global.islms)
 {
 	lmsFade = min(lmsFade + 0.02, 1);
-	var _lmsText = "LAST MOBIANS STANDING";
+	var _lmsText = "last mobians stasnding";
 	var _lmsLen = string_length(_lmsText);
 	var _lmsW = _lmsLen * 8;
 	for(var _i = 1; _i < _lmsLen + 1; _i++)

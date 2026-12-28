@@ -15,7 +15,7 @@
   "name":"mus_dotdotdot",
   "parent":{
     "name":"Music",
-    "path":"folders/Sounds/Music.yy",
+    "path":"folders/Music.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

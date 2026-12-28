@@ -15,7 +15,7 @@
   "name":"mus_logo",
   "parent":{
     "name":"Music",
-    "path":"folders/Sounds/Music.yy",
+    "path":"folders/Music.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

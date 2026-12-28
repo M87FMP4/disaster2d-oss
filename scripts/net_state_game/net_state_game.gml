@@ -2256,6 +2256,12 @@ function net_state_game(rbuff, nps, isPasstrough)
 				break;
 
 			global.islms = true;
+			
+			if global.player.hp < 100 && !global.player.isDead
+			{
+				global.player.hp = 100
+			}
+			
 			if(global.music != -1)
 				audio_sound_gain(global.music, 0, 2000);
 			if(audio_is_playing(global.levels[lvlId].chaseMusic))
