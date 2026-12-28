@@ -2280,7 +2280,8 @@ function net_state_game(rbuff, nps, isPasstrough)
 				audio_stop_sound(mus_act9_chase);
 			}
 
-			audio_play_sound(snd_lms_startround, 10, false);
+			var _sting = audio_play_sound(snd_lms_startround, 10, false);
+			audio_sound_gain(_sting, LMS_STING_GAIN, 0);
 
 			if(instance_exists(obj_level))
 				obj_level.lmsBannerTimer = room_speed * 5;
@@ -2299,6 +2300,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 			var _own = lms_index_of(global.character);
 			var _idx = (_own > 0) ? _own : _lmsIdx;
 			scr_play_music(lms_track_for_index(_idx));
+			audio_sound_gain(global.music, LMS_THEME_GAIN, 0);
 			audio_sound_set_track_position(global.music, lms_start_pos_for_index(_idx));
 			break;
 		}

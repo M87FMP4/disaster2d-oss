@@ -256,7 +256,8 @@ if(keyboard_check(global.KeyPList))
 if(lmsBannerTimer > 0 && !showSurvivors)
 {
 	lmsBannerTimer--;
-	var _lmsAlpha = min(1, lmsBannerTimer / 30);
+	var _lmsElapsed = room_speed * 5 - lmsBannerTimer;
+	var _lmsAlpha = min(1, _lmsElapsed / 30, lmsBannerTimer / 30);
 	var _lmsText = "last mobians standing";
 	var _lmsLen = string_length(_lmsText);
 	var _lmsW = _lmsLen * 8;

@@ -19,6 +19,10 @@ function net_avchars()
 global.init = false;
 global.islms = false;
 
+// LMS mix levels (0..1)
+#macro LMS_THEME_GAIN 0.6
+#macro LMS_STING_GAIN 0.7
+
 // LMS theme per survivor. The index (1..6) is what the client sends to the server; 0 = not a survivor.
 function lms_index_of(_char)
 {
