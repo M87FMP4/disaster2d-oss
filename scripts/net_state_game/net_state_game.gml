@@ -2262,33 +2262,44 @@ function net_state_game(rbuff, nps, isPasstrough)
 				global.player.hp = 100
 			}
 			
-			if(global.music != -1)
-				audio_sound_gain(global.music, 0, 2000);
+			// Hard cut, no fade: stop the current music and chase tracks, then play the LMS start sting
+			scr_stop_music();
 			if(audio_is_playing(global.levels[lvlId].chaseMusic))
-				audio_sound_gain(global.levels[lvlId].chaseMusic, 0, 2000);
+				audio_stop_sound(global.levels[lvlId].chaseMusic);
 
 			if(room == room_dotdotdot)
 			{
-				audio_sound_gain(mus_dotdotdot, 0, 2000);
-				audio_sound_gain(mus_dotdotdot2, 0, 2000);
-				if(audio_is_playing(mus_dotdotdot_chase))
-					audio_sound_gain(mus_dotdotdot_chase, 0, 2000);
+				audio_stop_sound(mus_dotdotdot);
+				audio_stop_sound(mus_dotdotdot2);
+				audio_stop_sound(mus_dotdotdot_chase);
 			}
 
 			if(room == room_act9)
 			{
-				audio_sound_gain(mus_act9, 0, 2000);
-				audio_sound_gain(mus_act9_chase, 0, 2000);
+				audio_stop_sound(mus_act9);
+				audio_stop_sound(mus_act9_chase);
 			}
+
+			audio_play_sound(snd_lms_startround, 10, false);
+
+			if(instance_exists(obj_level))
+				obj_level.lmsBannerTimer = room_speed * 5;
 			break;
 		}
 
 		case PacketType.SERVER_GAME_STATUS_MUSLMS:
 		{
-			buffer_read_s(rbuff, buffer_u8); // value not needed: every client plays its own LMS theme (EXE included)
-			scr_play_music(lms_track_for(global.character));
-			if(instance_exists(obj_level))
-				obj_level.lsmus_isplaying = true;
+			var _lmsIdx = buffer_read_s(rbuff, buffer_u8);
+			if(!instance_exists(obj_level) || obj_level.lsmus_isplaying)
+				break; // the theme starts once per round
+
+			obj_level.lsmus_isplaying = true;
+
+			// Survivors play their own theme; EXE plays the theme of the survivor who started LMS
+			var _own = lms_index_of(global.character);
+			var _idx = (_own > 0) ? _own : _lmsIdx;
+			scr_play_music(lms_track_for_index(_idx));
+			audio_sound_set_track_position(global.music, lms_start_pos_for_index(_idx));
 			break;
 		}
 
@@ -3525,7 +3536,8 @@ function net_state_game(rbuff, nps, isPasstrough)
 		case PacketType.SERVER_RESULTS:
 		{
 			lvlId = buffer_read_s(rbuff, buffer_u8);
-			
+			audio_stop_all(); // round is over: stop all music
+
 			gameEnds = true;
 			isReady = true;
 			state = STATE_RESULTS;

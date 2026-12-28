@@ -4,7 +4,7 @@ if(global.ringFrame > 4)
 
 
 #region LMS
-if(global.islms && !lsmus_isplaying && (global.music == -1 || audio_sound_get_gain(global.music) <= 0))
+if(global.islms && !lsmus_isplaying)
 {
 	var globalExe = (global.character == CHARACTER_EXE || global.player.revivalTimes >= 2);
 	if(globalExe || global.player.hp == 0)

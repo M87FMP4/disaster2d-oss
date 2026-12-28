@@ -56,3 +56,4 @@ drawPing = function(char, exeCharacter, ping, revival, name, index)
 
 lsmus_isplaying = false;
 lmsFade = 0;
+lmsBannerTimer = 0;

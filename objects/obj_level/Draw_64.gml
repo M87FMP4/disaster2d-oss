@@ -253,17 +253,18 @@ if(keyboard_check(global.KeyPList))
 
 
 #region
-// Hidden while the survivors list (Tab) is open, so it never draws over it
-if(global.islms && !showSurvivors)
+// Shown for 5 seconds at the bottom of the screen, never over the survivors list (Tab)
+if(lmsBannerTimer > 0 && !showSurvivors)
 {
-	lmsFade = min(lmsFade + 0.02, 1);
+	lmsBannerTimer--;
+	var _lmsAlpha = min(1, lmsBannerTimer / 30);
 	var _lmsText = "last mobians stasnding";
 	var _lmsLen = string_length(_lmsText);
 	var _lmsW = _lmsLen * 8;
 	for(var _i = 1; _i < _lmsLen + 1; _i++)
 	{
 		var _lch = string_char_at(_lmsText, _i);
-		scr_text_spr(480/2 - _lmsW/2 + _i * 8 + random_range(-1, 1), 60 + sin(current_time / 200 + _i * 10) * 2, _lch, c_red, lmsFade);
+		scr_text_spr(480/2 - _lmsW/2 + _i * 8, 200 + sin(current_time / 200 + _i * 10) * 2, _lch, c_red, _lmsAlpha);
 	}
 }
 #endregion

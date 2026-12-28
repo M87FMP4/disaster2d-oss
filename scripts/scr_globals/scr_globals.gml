@@ -19,42 +19,48 @@ function net_avchars()
 global.init = false;
 global.islms = false;
 
-function lms_track_for(_char)
+// LMS theme per survivor. The index (1..6) is what the client sends to the server; 0 = not a survivor.
+function lms_index_of(_char)
 {
-    var lmsMus;
-    switch (_char)
-    {
-        case CHARACTER_TAILS:
-			lmsMus = "mus_tails_lms";
-			break;
-			
-        case CHARACTER_KNUX:
-			lmsMus = "mus_knux_lms";
-			break;
-			
-        case CHARACTER_EGGMAN:
-			lmsMus = "mus_eggman_lms";
-			break;
-			
-        case CHARACTER_AMY:
-			lmsMus = "mus_amy_lms";
-			break;
-			
-        case CHARACTER_CREAM:
-			lmsMus = "mus_cream_lms";
-			break;
-			
-        case CHARACTER_SALLY:
-			lmsMus = "mus_sally_lms";
-			break;
-			
-        default:
-			lmsMus = "mus_placeholder_lms";
-			break;
-    }
+	switch (_char)
+	{
+		case CHARACTER_TAILS:  return 1;
+		case CHARACTER_KNUX:   return 2;
+		case CHARACTER_EGGMAN: return 3;
+		case CHARACTER_AMY:    return 4;
+		case CHARACTER_CREAM:  return 5;
+		case CHARACTER_SALLY:  return 6;
+	}
+	return 0;
+}
 
-    var _snd = asset_get_index(lmsMus);
-    return (_snd == -1) ? mus_placeholder_lms : _snd;
+function lms_track_for_index(_i)
+{
+	switch (_i)
+	{
+		case 1: return mus_tails_lms;
+		case 2: return mus_knux_lms;
+		case 3: return mus_eggman_lms;
+		case 4: return mus_amy_lms;
+		case 5: return mus_cream_lms;
+		case 6: return mus_sally_lms;
+	}
+	return mus_placeholder_lms;
+}
+
+// Position (seconds) the theme starts from, per index
+function lms_start_pos_for_index(_i)
+{
+	switch (_i)
+	{
+		case 1: return 208;
+		case 2: return 250;
+		case 3: return 196;
+		case 4: return 223;
+		case 5: return 201;
+		case 6: return 205;
+	}
+	return 179;
 }
 global.player = obj_exe;
 global.playerControls = true;
