@@ -2285,9 +2285,8 @@ function net_state_game(rbuff, nps, isPasstrough)
 
 		case PacketType.SERVER_GAME_STATUS_MUSLMS:
 		{
-			buffer_read_s(rbuff, buffer_u8); // value not needed: every client plays its own survivor's theme
-			if(global.character != CHARACTER_EXE)
-				scr_play_music(lms_track_for(global.character));
+			buffer_read_s(rbuff, buffer_u8); // value not needed: every client plays its own LMS theme (EXE included)
+			scr_play_music(lms_track_for(global.character));
 			if(instance_exists(obj_level))
 				obj_level.lsmus_isplaying = true;
 			break;
