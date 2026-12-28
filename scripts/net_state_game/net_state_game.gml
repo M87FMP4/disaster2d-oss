@@ -631,11 +631,12 @@ function net_state_game(rbuff, nps, isPasstrough)
 				if(ds_map_exists(obj_netclient.players, _pid))
 					_inst.pname = obj_netclient.players[? _pid].nickname;
 				
-				if(global.character == CHARACTER_EXE)
+				// global.player can be noone (or not an EXE with clones) at this point
+				if(global.character == CHARACTER_EXE && instance_exists(global.player) && variable_instance_exists(global.player, "clones"))
 				{
 					if(global.player.clones[0] != -1)
 						_inst.pindex = 1;
-					
+
 					global.player.clones[_inst.pindex] = _id;
 					global.player.cloneCount++;
 					
@@ -2301,7 +2302,7 @@ function net_state_game(rbuff, nps, isPasstrough)
 			var _idx = (_own > 0) ? _own : _lmsIdx;
 			scr_play_music(lms_track_for_index(_idx));
 			audio_sound_gain(global.music, LMS_THEME_GAIN, 0);
-			audio_sound_set_track_position(global.music, lms_start_pos_for_index(_idx));
+			// The round clock itself is set by the server (SERVER_GAME_TIME_SYNC), so nothing else is needed here
 			break;
 		}
 

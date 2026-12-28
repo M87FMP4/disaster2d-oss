@@ -73,31 +73,6 @@ function lms_track_for_index(_i)
 	return mus_placeholder_lms;
 }
 
-function lms_start_pos_for_index(_i)
-{
-	switch (_i)
-	{
-		case 1:
-			return 208;
-			
-		case 2:
-			return 250;
-			
-		case 3:
-			return 196;
-			
-		case 4:
-			return 223;
-			
-		case 5:
-			return 201;
-			
-		case 6:
-			return 205;
-	}
-	return 179;
-}
-
 global.player = obj_exe;
 global.playerControls = true;
 global.cameraMode = 0;
