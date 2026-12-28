@@ -33,7 +33,7 @@ function lms_track_for(_char)
 			break;
 			
         case CHARACTER_EGGMAN:
-			lmsMus = "mus_egg_lms";
+			lmsMus = "mus_eggman_lms";
 			break;
 			
         case CHARACTER_AMY:
