@@ -252,13 +252,12 @@ if(keyboard_check(global.KeyPList))
 }
 
 
-#region
-// Shown for 5 seconds at the bottom of the screen, never over the survivors list (Tab)
+#region scary lms :skull:
 if(lmsBannerTimer > 0 && !showSurvivors)
 {
 	lmsBannerTimer--;
 	var _lmsAlpha = min(1, lmsBannerTimer / 30);
-	var _lmsText = "last mobians stasnding";
+	var _lmsText = "last mobians standing";
 	var _lmsLen = string_length(_lmsText);
 	var _lmsW = _lmsLen * 8;
 	for(var _i = 1; _i < _lmsLen + 1; _i++)
